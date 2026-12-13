@@ -1,75 +1,77 @@
-# 하드웨어 제어 SW 5년 6개월 | 소프트웨어 엔지니어 정연준입니다
+# 정연준 — 설비·제조 현장 소프트웨어 엔지니어
 
-```kotlin
-object DeveloperPhilosophy {
+현장에서 돌아가는 소프트웨어를 만듭니다. 디스플레이 검사 설비 제어로 시작해
+지금은 C#/.NET 기반 제조 시스템에서 설비 데이터 수집 → DB 저장 → 모니터링까지를 다룹니다.
 
-    val codeQuality = listOf(
-        "가독성",      // 나 혼자만 읽는 코드는 없다
-        "재사용성",    // 한 번 잘 만들면 계속 쓴다
-        "캡슐화",      // 알 필요 없는 건 숨긴다
-        "높은 응집도", // 관련된 것끼리 모은다
-        "낮은 결합도"  // 서로 덜 의존할수록 좋다
-    )
+고치기 전에 먼저 잽니다. 원인을 로그와 측정으로 좁히고, 바꾼 뒤에는 같은 조건에서
+다시 확인합니다. 아래 프로젝트에 적힌 숫자는 전부 직접 측정한 값입니다.
 
-    val mindset = """
-        작은 메모리 누수도, 비정상 종료도 가볍게 넘기지 않습니다.
-        정밀 산업 시스템에서 쌓은 꼼꼼함을 앱 개발에 그대로 적용합니다.
-    """.trimIndent()
-}
-```
-
-<br>
+**C#** · **.NET** · **WPF / WinForms** · **PostgreSQL / MS SQL** · **Kotlin** · **Jetpack Compose** · **C++**
 
 ---
 
-## 📱 Featured Projects
+## 개인 프로젝트
 
-### 1) [InOutManager](https://github.com/duswns261/InOutManager)
-> **Compose 기반 재고 관리 앱**
+### [in-out-manager](https://github.com/duswns261/in-out-manager) · Kotlin · 진행 중
+입고·출고·재고를 기록하는 Android 앱.
 
-- Jetpack Compose, Room, Coroutines, Flow 기반으로 구현한 안드로이드 앱
-- MVVM 패턴과 단방향 데이터 흐름(UDF)을 적용해 구조를 분리했습니다.
-- `AppContainer`, 커스텀 `Application`, `InventoryViewModelFactory`를 통해 의존성 주입 구조를 정리했습니다.
-- UML 및 아키텍처 문서를 함께 정리하며, **코드뿐 아니라 구조를 설명할 수 있는 프로젝트**로 발전시키고 있습니다.
+- Clean Architecture 3계층(Presentation / Domain / Data) 분리. UseCase와 Repository 인터페이스로 의존 방향을 고정
+- **유닛 113건 · 계측 50건.** 사진을 저장소에 확정한 뒤 DB 저장이 실패하면 확정한 파일을 지우는 실패 경로까지 검증
+- Room 스키마 v1→v2 마이그레이션에서 기존 데이터가 보존되는지 테스트로 확인
+- AI 코딩 에이전트와 함께 작업. 규칙과 검증 명령을 `AGENTS.md` 한 곳에 두고 Issue → 브랜치 → PR로 검토 (**머지된 PR 22건 · 커밋 188개**)
 
-**Tech**: `Kotlin` `Compose` `Room` `MVVM` `Coroutines` `Flow`
+`Kotlin` `Jetpack Compose` `Hilt` `Room` `Coroutines` `Clean Architecture`
 
-### 2) [Software Engineering Case Studies](https://github.com/duswns261/software-engineering-case-studies)
-> **설비 소프트웨어 문제 해결 경험을 정리한 기술 포트폴리오**
+### [scan-inspect-3d](https://github.com/duswns261/scan-inspect-3d) · C# · 2026.12
+플랜트 배관 시공 정합성 검증 PoC.
 
-- 실제 회사 코드나 고객사 정보를 공개하지 않고, 이전 설비 소프트웨어 경력의 문제 해결 과정을 Case Study 형식으로 정리했습니다.
-- Cycle Time 개선, 수율 이슈 원인 분석, 설비 상태 UI 개선, 로그/데이터 저장 구조, 현장 이슈 안정화 경험을 문서화했습니다.
-- 상태 추적, 데이터 검증, 로그 기반 디버깅, 재현 조건 정리 등 Android 개발과 연결되는 엔지니어링 역량을 중심으로 구성했습니다.
-- 보안상 공개할 수 없는 내부 정보는 일반화하고, 문제 정의부터 의사결정, 결과, Android Engineering Relevance까지 일관된 구조로 정리했습니다.
+- 설계 형상과 3D 스캔 점군의 편차를 계산하고, 설치 오차를 강체 변환으로 추정·보정한 뒤 재판정
+- **9mm 설치 오차 적용 시 불합격 63.27% → 보정 후 15.00% 복구**
+- 순차·병렬 결과를 비트 단위로 허용오차 없이 비교. **EditMode 112건 · PlayMode 36건 전부 통과**
 
-**Tech**: `Case Study` `Debugging` `Data Validation` `State Design` `Log Analysis` `Documentation`
+`C#` `Unity 6.3 LTS` `점군 처리` `강체 변환`
 
----
+### [ai-korean-style-guide](https://github.com/duswns261/ai-korean-style-guide) · JavaScript · 2026.12
+AI가 쓴 한국어에서 특유의 문체를 걷어내는 문체 규칙과 검사기.
 
-## 🧠 What I Bring
+- 업무 문서를 AI로 작성하며 문체가 섞이는 문제를 해결하려고 제작. **외부 의존성 없음**
+- 규칙 문서만 두면 세션이 건너뛰는 것을 확인하고, 파일 작성 시 자동 실행되는 hook을 추가
+- 쓰지 않는 표현 15개 · 장식 기호 3종 검사
 
-- **문제 해결 집요함**  
-  복잡한 시스템 환경에서 원인 분석, 디버깅, 트러블슈팅을 반복하며 해결해왔습니다.
-
-- **안정성에 대한 높은 감각**  
-  작은 누수나 예외도 가볍게 넘기지 않고, 실행 환경에서의 안정성을 중요하게 생각합니다.
-
-- **협업 경험**  
-  영업, 설계, 제조사, 고객사와 협업하며 요구사항 조율과 문서화를 주도한 경험이 있습니다.
-
-- **학습을 구조화하는 습관**  
-  단순히 구현만 하지 않고 README, UML, 구조 문서를 함께 정리하며 학습 내용을 자산화하고 있습니다.
+`Node.js` `정적 검사` `Claude Code hook`
 
 ---
 
-## ⭐️ 2026 Focus
+## 경력에서 가져온 기록
 
-- 프로젝트 README와 문서화를 꾸준히 개선하기
-- 사용자 관점에서 안정적인 앱을 만드는 개발자로 성장하기
-- AI Agent Skills 꾸준히 발전 시키기
+### [software-engineering-case-studies](https://github.com/duswns261/software-engineering-case-studies)
+설비 소프트웨어 경력의 문제 해결 과정을 케이스 스터디로 정리했습니다.
+회사 코드와 고객사 정보는 넣지 않고 일반화했습니다. Cycle Time 개선, 수율 이슈 원인 분석,
+로그·데이터 저장 구조, 현장 이슈 안정화를 문제 정의 → 판단 → 결과 순으로 적었습니다.
+
+### [android-jni-secure-storage-poc](https://github.com/duswns261/android-jni-secure-storage-poc)
+Android NDK/CMake JNI 브리지 PoC. Kotlin ↔ 네이티브 ByteArray 마샬링, 예외 전파,
+ABI 패키징, 저장 컨텍스트 점검.
+
+### [dieflow-client](https://github.com/duswns261/dieflow-client) · [hilt-practice-with-ai](https://github.com/duswns261/hilt-practice-with-ai)
+각각 TypeScript 클라이언트, 그리고 같은 지시로 두 AI 어시스턴트가 만든 Hilt 예제를 비교한 실험.
 
 ---
 
-## 🤳 Contact
+## 일하는 방식
 
-- Email: `duswns261@naver.com`
+**측정 먼저.** 근거 없이 고치면 효과도 부작용도 확인할 수 없습니다. 구간별 소요와
+서버 왕복 수를 남기는 로그부터 넣고 현장에서 측정한 다음 손댑니다.
+
+**결정을 남깁니다.** 주요 설계 결정은 선택 이유와 변경 배경을 ADR로 적습니다.
+비슷한 요구사항이 생기면 이전 판단의 근거를 다시 꺼내 지금 조건에도 맞는지 봅니다.
+
+**AI는 규칙과 함께 씁니다.** 아키텍처 규칙·컨벤션·검토 절차를 문서 한 곳에 두고,
+생성된 코드는 테스트와 로그, 원본 자료에 대조해 확인한 뒤 반영 여부를 직접 정합니다.
+반복되는 문제는 작업 규칙으로 남겨 다음 과제에 재사용합니다.
+
+---
+
+## 연락
+
+Email: `duswns261@naver.com`
